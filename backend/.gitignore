@@ -1,0 +1,13 @@
+# Python environment
+backend/venv/
+
+# Environment secrets
+backend/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
