@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Supabase Configuration
+
+Set `NEXT_PUBLIC_SUPABASE_URL` to your Supabase project's public HTTPS origin and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to its publishable or legacy `anon` key. Use `.env.local` for local development and configure both variables for Netlify builds in each context that needs authentication.
+
+Next.js includes these two settings in the browser bundle. Never use a Supabase secret or `service_role` key for either setting. The production build validates both settings before bundling, and Netlify omits only these two public settings from its environment-value scan.
+
+Deploy Previews can build when write-only settings are unavailable to the preview builder. If either setting is missing or invalid, the preview leaves both settings out of the browser bundle and shows that authentication is unavailable. Production builds still require valid browser settings.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

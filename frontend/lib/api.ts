@@ -1,5 +1,5 @@
 
-import { supabase } from "./supabase";
+import { getSupabaseClient } from "./supabase";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -14,7 +14,7 @@ export async function apiFetch(
   const {
     data: { session },
     error,
-  } = await supabase.auth.getSession();
+  } = await getSupabaseClient().auth.getSession();
 
   if (error || !session?.access_token) {
     throw new Error("You are not logged in. Please sign in again.");

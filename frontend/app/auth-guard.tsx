@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { supabase } from "../lib/supabase";
+import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 
 export default function AuthGuard({
   children,
@@ -17,6 +17,9 @@ export default function AuthGuard({
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
+
+    const supabase = getSupabaseClient();
     let active = true;
 
     async function checkSession() {
@@ -53,6 +56,14 @@ export default function AuthGuard({
       subscription.unsubscribe();
     };
   }, [pathname, router]);
+
+  if (!isSupabaseConfigured) {
+    return (
+      <div role="status" className="min-h-screen flex items-center justify-center bg-[#080d1a] px-6 text-center text-white">
+        Authentication is not configured for this deployment.
+      </div>
+    );
+  }
 
   const shouldHide =
     pathname !== "/login" && (checking || !authenticated);
