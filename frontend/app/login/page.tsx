@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "../../lib/supabase";
+import { getSupabaseClient } from "../../lib/supabase";
 import { ShieldCheck, Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
@@ -24,6 +24,7 @@ export default function LoginPage() {
     setError("");
 
     try {
+      const supabase = getSupabaseClient();
       if (isSignup) {
         const { data, error } = await supabase.auth.signUp({
           email,

@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabaseClient } from "../lib/supabase";
 
 import {
   getSecurityEvents,
@@ -85,7 +85,7 @@ export default function Home() {
   async function handleLogout() {
     setLoggingOut(true);
 
-    const { error } = await supabase.auth.signOut();
+    const { error } = await getSupabaseClient().auth.signOut();
 
     if (error) {
       console.error("Logout failed:", error.message);
